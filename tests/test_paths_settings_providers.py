@@ -86,6 +86,26 @@ class SettingsTests(HomeCase):
         self.assertEqual(self._read(), {"a": 1})
         self.assertEqual(sorted(p.name for p in self.home.iterdir()), ["settings.json"])
 
+    def test_a_briefly_locked_target_is_retried(self):
+        real = os.replace
+        calls = []
+
+        def flaky(src, dst):
+            calls.append(dst)
+            if len(calls) < 3:
+                raise PermissionError("in use")
+            real(src, dst)
+
+        with mock.patch("plumbnote_common._atomic.os.replace", side_effect=flaky),                 mock.patch("plumbnote_common._atomic.time.sleep"):
+            settings.update_settings({"a": 1})
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(self._read(), {"a": 1})
+
+    def test_error_message_names_the_problem(self):
+        self._write("{bad")
+        with self.assertRaisesRegex(ValueError, "Could not read shared settings"):
+            settings.save_theme("dark")
+
     def test_creates_the_home_folder(self):
         target = self.home / "new" / "settings.json"
         settings.save_theme("dark", path=target)

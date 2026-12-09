@@ -27,9 +27,9 @@ def _read_strict(target: Path) -> Dict[str, Any]:
     try:
         data = json.loads(target.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as exc:  # ValueError covers bad JSON and bad UTF-8
-        raise ValueError(f"could not read shared settings {target}: {exc}") from exc
+        raise ValueError(f"Could not read shared settings {target}: {exc}") from exc
     if not isinstance(data, dict):
-        raise ValueError(f"shared settings {target} is not a JSON object")
+        raise ValueError(f"Shared settings {target} is not a JSON object")
     return data
 
 
