@@ -5,11 +5,8 @@ live, how to read `providers.json`, how to merge into `settings.json`, and where
 stored. Standard library only; `keyring` is an optional extra.
 
 ```
-pip install "plumbnote-common[keyring] @ git+https://github.com/plumbnote/plumbnote-common"
+pip install "plumbnote-common[keyring]"     # add the qt extra for the desktop design system
 ```
-
-> The `plumbnote/plumbnote-common` GitHub repository does not exist yet. Until it does,
-> install from a local checkout: `pip install -e path/to/plumbnote-common`.
 
 ## The contract
 
