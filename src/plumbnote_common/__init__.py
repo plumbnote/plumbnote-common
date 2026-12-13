@@ -9,7 +9,7 @@ from .redact import redact
 from .secrets import SERVICE, delete_secret, migrate_legacy, read_secret, write_secret
 from .settings import load_theme, read_settings, save_theme, update_settings
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "ENV_VAR", "SERVICE", "__version__",

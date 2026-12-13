@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "plumbnote-common"
-version = "0.1.0"
-description = "Shared PLUMBNOTE_HOME, settings.json, providers.json and AI-key storage for the Plumb apps."
+version = "0.2.0"
+description = "Shared PLUMBNOTE_HOME, settings, providers, AI-key storage and design system for the Plumb apps."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -26,6 +26,10 @@ Issues = "https://github.com/plumbnote/plumbnote-common/issues"
 
 [project.optional-dependencies]
 keyring = ["keyring>=24"]
+qt = ["PySide6-Essentials>=6.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+plumbnote_common = ["assets/fonts/*", "assets/icons/*"]
