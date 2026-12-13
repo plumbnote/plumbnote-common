@@ -42,7 +42,8 @@ deeper so they reach 4.5:1 on white.
 
 | App | Dark theme | Light theme |
 |---|---|---|
-| PlumbCenter, PlumbDoctor | `#79ccf3` | `#0a6c9e` |
+| PlumbCenter | `#79ccf3` | `#0a6c9e` |
+| PlumbDoctor | `#34d399` | `#047857` |
 | PlumbCheck | `#38bdf8` | `#0369a1` |
 | PlumbCode | `#a5b4fc` | `#4f46e5` |
 | PlumbGate | `#fcd34d` | `#975a06` |

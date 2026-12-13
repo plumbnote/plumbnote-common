@@ -13,7 +13,7 @@ Checked in the local checkouts on 2026-12-13.
 
 | App | UI | Own theme code | Accent (dark / light) |
 |---|---|---|---|
-| PlumbDoctor | PySide6 desktop (`plumbdoctor/gui`) | `theme.py`, 282 lines | `#79ccf3` / `#0a6c9e` (same as PlumbCenter, see open decisions) |
+| PlumbDoctor | PySide6 desktop (`plumbdoctor/gui`) | `theme.py`, 282 lines | `#34d399` / `#047857` (emerald, as of 0.2.1) |
 | PlumbScout | PySide6 desktop (`plumbscout/ui`) | `theme.py`, 366 lines | `#dbcf77` / `#6f6214` |
 | PlumbStudio | PySide6 desktop (`plumbstudio/ui`) | `theme.py`, 296 lines, plus `icons.py` | `#c4b5fd` / `#6d28d9` |
 | PlumbGate | PySide6 desktop (`plumbgate/gui`) | `theme.py`, 231 lines, plus `icons.py` | `#fcd34d` / `#975a06` |
@@ -28,7 +28,7 @@ palette. So the migration is a theme swap, not a rewrite.
 1. **PlumbGate** first. It is the smallest theme (231 lines) and has a page
    structure like PlumbCenter (`gui/pages`, `gui/widgets`), so it is a good
    test of the recipe on a second app.
-2. **PlumbDoctor**. Settle its accent first (it collides with PlumbCenter).
+2. **PlumbDoctor**. Its accent is emerald from 0.2.1.
 3. **PlumbStudio**. Its `icons.py` maps onto Lucide.
 4. **PlumbScout**. The largest theme. Its panels (diff, schema mapper) need
    `bg_code` and mono tokens, which already exist.
@@ -85,8 +85,4 @@ decision needs.
 
 ## Open decisions
 
-- PlumbDoctor's accent (sky, the same as PlumbCenter) against its emerald
-  catalogue tile.
 - PlumbScout's accent (gold) against its pink catalogue tile.
-- Publishing `plumbnote-common` 0.2.0 to PyPI. PlumbCenter's next PyPI or
-  installer release depends on it.

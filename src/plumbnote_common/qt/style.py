@@ -87,6 +87,7 @@ QPushButton:focus, QToolButton:focus {{ border-color: {t.accent_border}; }}
 QPushButton[variant="primary"] {{
     background-color: {t.accent}; color: {t.text_on_accent}; border: 1px solid {t.accent}; font-weight: 600;
 }}
+QPushButton[variant="primary"]:focus {{ border-color: {t.text_primary}; }}
 QPushButton[variant="primary"]:hover {{ background-color: {t.accent_hover}; border-color: {t.accent_hover}; }}
 QPushButton[variant="primary"]:pressed {{ background-color: {t.accent_pressed}; border-color: {t.accent_pressed}; }}
 QPushButton[variant="danger"] {{ background-color: transparent; color: {t.danger}; border: 1px solid {t.border_default}; }}
