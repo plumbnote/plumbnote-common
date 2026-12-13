@@ -19,7 +19,7 @@ THEMES = ("dark", "light", "system")
 APP_ACCENTS: Dict[str, Tuple[str, str]] = {
     "plumbnote": ("#79ccf3", "#0a6c9e"),     # brand sky
     "plumbcenter": ("#79ccf3", "#0a6c9e"),
-    "plumbdoctor": ("#79ccf3", "#0a6c9e"),   # its 1.x accent was the brand sky
+    "plumbdoctor": ("#34d399", "#047857"),   # emerald, matching its catalogue tile
     "plumbcheck": ("#38bdf8", "#0369a1"),
     "plumbcode": ("#a5b4fc", "#4f46e5"),
     "plumbgate": ("#fcd34d", "#975a06"),

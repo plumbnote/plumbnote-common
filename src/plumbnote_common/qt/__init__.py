@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable, Optional, Tuple, Union
 
 from PySide6.QtCore import QByteArray, QRectF, Qt
 from PySide6.QtGui import QColor, QFontDatabase, QGuiApplication, QIcon, QPainter, QPalette, QPixmap
@@ -66,13 +66,22 @@ def _qpalette(t: Palette) -> QPalette:
     return p
 
 
-def apply_theme(app, theme: Optional[str], app_id: Optional[str] = None) -> str:
+def apply_theme(app, theme: Optional[str], app_id: Optional[str] = None,
+                accent: Union[str, Tuple[str, str], None] = None) -> str:
     """Style the whole application; returns the resolved theme ("dark" or "light").
 
+    ``accent`` overrides the app's accent: one colour, or a (dark-theme, light-theme) pair.
     Call it before building widgets when you can: restyling an existing widget tree costs
     roughly 100 ms on a full window.
     """
-    t = theme_palette(theme, app_id)
+    name = resolve_theme(theme)
+    if isinstance(accent, (tuple, list)):
+        accent = accent[1] if name == "light" else accent[0]
+    t = palette(name, app_id, accent)
+    if app.styleSheet():
+        # Swapping one stylesheet straight for another can crash Qt (access violation in the
+        # repolish) once many widgets exist; clearing first costs one extra repolish.
+        app.setStyleSheet("")
     app.setPalette(_qpalette(t))
     app.setStyleSheet(build_stylesheet(t))
     return t.name

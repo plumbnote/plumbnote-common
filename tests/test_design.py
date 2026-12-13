@@ -60,6 +60,46 @@ class QtLayerTests(unittest.TestCase):
         self.assertIn(pn.resolve_theme("system"), ("dark", "light"))
         self.assertEqual(pn.resolve_theme("dark"), "dark")
 
+    def test_apply_theme_clears_the_old_stylesheet_first(self):
+        # Swapping one stylesheet straight for another crashed PlumbGate's GUI tests (Qt access
+        # violation in the repolish); apply_theme must clear the old sheet before setting a new one.
+        from PySide6.QtWidgets import QPushButton, QVBoxLayout, QWidget
+        from plumbnote_common import qt as pn
+
+        class Recorder:
+            def __init__(self, app):
+                self.app, self.calls = app, []
+            def __getattr__(self, name):
+                return getattr(self.app, name)
+            def setStyleSheet(self, sheet):
+                self.calls.append(sheet)
+                self.app.setStyleSheet(sheet)
+
+        root = QWidget()
+        layout = QVBoxLayout(root)
+        for i in range(300):
+            layout.addWidget(QPushButton(str(i)))
+        root.show()
+        pn.apply_theme(self.app, "dark", "plumbgate")
+        rec = Recorder(self.app)
+        pn.apply_theme(rec, "light", "plumbgate")
+        self.app.processEvents()
+        self.assertEqual(rec.calls[0], "")
+        self.assertIn(design.accent_for("plumbgate", "light"), rec.calls[-1])
+        self.assertEqual(len(rec.calls), 2)
+        root.close()
+
+    def test_apply_theme_accent_override(self):
+        from plumbnote_common import qt as pn
+        pn.apply_theme(self.app, "light", "plumbgate", accent=("#34d399", "#047857"))
+        self.assertIn("#047857", self.app.styleSheet())
+        pn.apply_theme(self.app, "dark", "plumbgate", accent="#34d399")
+        self.assertIn("#34d399", self.app.styleSheet())
+
+    def test_primary_button_has_a_focus_ring(self):
+        from plumbnote_common.qt.style import build_stylesheet
+        self.assertIn('QPushButton[variant="primary"]:focus', build_stylesheet(design.palette("dark")))
+
     def test_bundled_fonts_and_icons_load(self):
         from plumbnote_common import qt as pn
         families = pn.load_fonts()
