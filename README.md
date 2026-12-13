@@ -5,11 +5,8 @@ live, how to read `providers.json`, how to merge into `settings.json`, and where
 stored. Standard library only; `keyring` is an optional extra.
 
 ```
-pip install "plumbnote-common[keyring] @ git+https://github.com/plumbnote/plumbnote-common"
+pip install "plumbnote-common[keyring]"     # add the qt extra for the desktop design system
 ```
-
-> The `plumbnote/plumbnote-common` GitHub repository does not exist yet. Until it does,
-> install from a local checkout: `pip install -e path/to/plumbnote-common`.
 
 ## The contract
 
@@ -51,11 +48,35 @@ contract name is confirmed to hold the same key.
 `read_secret(..., keyring_get=..., dpapi_unprotect=...)` takes replacements for the two
 OS calls, so apps can keep their own test patch points.
 
+## Design system (0.2.0)
+
+`plumbnote_common.design` holds the shared design tokens: colours for dark and light, each
+app's accent, type, spacing, radius and motion. It is pure Python. The Qt layer is an
+optional extra:
+
+```
+pip install "plumbnote-common[qt]"
+```
+
+```python
+from plumbnote_common.qt import apply_theme, load_fonts, icon
+app = QApplication(sys.argv)
+load_fonts()                            # bundled Inter + JetBrains Mono
+apply_theme(app, "system", "plumbdoctor")
+button.setIcon(icon("refresh-cw", "#8b949e"))
+```
+
+See [DESIGN.md](DESIGN.md) for the rules and the Qt vocabulary, and
+[docs/ROLLOUT.md](docs/ROLLOUT.md) for the plan to move every app onto it. Fonts (OFL) and
+Lucide icons (ISC) ship with their licences in `src/plumbnote_common/assets`.
+
 ## Tests
 
 ```
 python -m unittest discover -s tests -v
 ```
+
+The Qt tests in `tests/test_design.py` need the `qt` extra and are skipped without it.
 
 Tests use a temporary `PLUMBNOTE_HOME` and a fake keyring; the real keyring module is
 hidden from every test. Real-DPAPI tests run on Windows only.
