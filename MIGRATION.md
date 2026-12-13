@@ -80,7 +80,7 @@ Files: `plumbscout/providers.py` (423 lines), `plumbscout/ui/plumbnote_watcher.p
   `read_providers()` keeps only the contract shape, so keep the local parser and reuse only
   the path helpers. PlumbScout reads no keys today, so `secrets` is not needed.
 - The watcher stays (Qt code is not shared).
-- Gotcha: `requires-python = ">=3.10"`; the library supports 3.9, no change needed.
+- Gotcha: `requires-python = ">=3.10"`; the library needs 3.11, so raise it to `>=3.11` (the family minimum).
 - Gotcha from the review: the GUI tests write to the real QSettings store. Unrelated, but
   watch for it when the suite is run on a developer machine.
 
@@ -97,7 +97,7 @@ Files: `plumbgate/paths.py` (60 lines), `plumbgate/gui/context.py` (329),
   use `load_theme(path=..., themes=("system", "dark", "light"))` with the `auto`/`default`
   aliases mapped locally first.
 - PlumbGate reads names and models only, never keys: no `secrets` use.
-- Gotcha: `requires-python = ">=3.9"` and the GUI tests live in `tests_gui/`; run both
+- Gotcha: `requires-python = ">=3.9"` (raise to `>=3.11`, the family minimum) and the GUI tests live in `tests_gui/`; run both
   `tests` and `tests_gui` offscreen.
 
 ## plumbcode
@@ -160,7 +160,7 @@ PlumbCenter is the only writer, so it moves last and needs the most care.
 2. Push the local repo: `git -C plumbnote-common remote add origin
    https://github.com/plumbnote/plumbnote-common.git` then `git push -u origin main`.
    CI (`.github/workflows/ci.yml`) runs the tests on Ubuntu, Windows and macOS with Python
-   3.9 to 3.13.
+   3.11 to 3.13.
 3. Tag the first version: `git tag -a v0.1.0 -m "plumbnote-common 0.1.0"` and
    `git push origin v0.1.0`. The version in `pyproject.toml` and `__init__.py` is `0.1.0`.
 4. Optional: publish to PyPI (trusted publisher, as for the apps). Then the apps can depend
